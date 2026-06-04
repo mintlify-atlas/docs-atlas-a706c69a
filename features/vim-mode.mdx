@@ -1,7 +1,7 @@
 ---
-title: "Vim Mode Styling in Shimmering Focus"
+title: "Vim Mode Styling and Configuration in Shimmering Focus"
 sidebarTitle: "Vim Mode"
-description: "Shimmering Focus provides dedicated vim mode styling: per-mode cursor shapes, configurable blink rate, relative line numbers, a cursorline, and suppression of all mouse tooltips."
+description: "Shimmering Focus vim mode: cursor shapes per mode, configurable blink rate, relative line numbers, a normal-mode cursorline, and tooltip suppression."
 ---
 
 Shimmering Focus includes first-class styling for Obsidian's built-in vim mode. The default Obsidian vim implementation has minimal visual feedback — the cursor looks the same regardless of mode, and there are no relative line numbers or cursorline. Shimmering Focus fills these gaps with dedicated CSS for each vim mode, plus Style Settings controls for blink rate and cursorline behavior.
@@ -17,7 +17,6 @@ Shimmering Focus renders the vim cursor differently depending on the current mod
 - **Normal mode**: A full block cursor rendered in a contrasting color, with a thin outline.
 - **Insert mode**: The cursor reverts to the standard Obsidian blinking line cursor.
 - **Visual mode**: The block cursor is retained but the selection highlight takes visual precedence.
-- **Replace mode**: Styled to be visually distinct from insert and normal modes.
 
 When the editor loses focus (e.g. when a modal is open), the normal-mode block cursor becomes transparent with a colored outline only, so it remains visible as a position indicator without looking active.
 

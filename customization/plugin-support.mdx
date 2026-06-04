@@ -1,10 +1,10 @@
 ---
 title: "Plugin Support and Compatibility in Shimmering Focus"
 sidebarTitle: "Plugin Support"
-description: "Shimmering Focus includes dedicated styling for 20+ Obsidian plugins. Discover which core and community plugins have built-in theme integration."
+description: "Shimmering Focus includes built-in styling for 35 Obsidian plugins. Discover which core and community plugins have dedicated theme integration."
 ---
 
-Shimmering Focus ships with hand-crafted CSS for more than twenty Obsidian plugins — both core plugins bundled with Obsidian and community plugins from the plugin store. The built-in styling keeps each plugin consistent with the theme's minimalist aesthetic: alternating row colors, reduced chrome, condensed spacing, and sensible defaults that can be further adjusted through the [Style Settings plugin](https://obsidian.md/plugins?id=obsidian-style-settings).
+Shimmering Focus ships with hand-crafted CSS for more than thirty Obsidian plugins — both core plugins bundled with Obsidian and community plugins from the plugin store. The built-in styling keeps each plugin consistent with the theme's minimalist aesthetic: alternating row colors, reduced chrome, condensed spacing, and sensible defaults that can be further adjusted through the [Style Settings plugin](https://obsidian.md/plugins?id=obsidian-style-settings).
 
 You do not need to install any of these plugins to use the theme. The CSS rules are simply inactive when the corresponding plugin is absent.
 
@@ -103,10 +103,6 @@ These community plugins are available through the Obsidian community plugin stor
     The Related Notes sidebar panel gets normalized padding (increased from the globally reduced sidebar padding), a hidden separator on the last tag group, and minor spacing tweaks for the list and header elements.
   </Card>
 
-  <Card title="Influx" icon="git-merge">
-    The Influx plugin displays backlink-style content inline in notes. When **Use normal inline backlinks** is disabled (the default), Influx's output adopts the same compact, minimalistic inline-backlinks style used for Obsidian's native inline backlinks.
-  </Card>
-
   <Card title="Dataview" icon="database">
     Dataview tables adopt the same border and font-size variables as native Obsidian tables for a consistent look. Task lists in Dataview blocks use reduced indentation. Result-count badges are styled as small bordered chips. Table hover effects are disabled since the theme's own row highlighting is sufficient.
   </Card>
@@ -129,6 +125,38 @@ These community plugins are available through the Obsidian community plugin stor
 
   <Card title="Highlighted Yank" icon="clipboard">
     The yank-highlight overlay (shown briefly after a vim `y` copy operation) is colored using the theme's unresolved-link color, giving it a distinct, non-distracting highlight. A matching keyframe animation is provided for the fade-out effect.
+  </Card>
+
+  <Card title="Editing Toolbar" icon="pencil-ruler">
+    When the theme's compact header bar is active, the Editing Toolbar modal bar receives a right margin so it does not overlap the repositioned breadcrumbs.
+  </Card>
+
+  <Card title="Plugin Update Tracker" icon="arrow-up-circle">
+    The Plugin Update Tracker status-bar item is moved to the far right of the status bar and desaturated slightly to reduce visual weight without hiding it.
+  </Card>
+
+  <Card title="Cursor Location" icon="map-pin">
+    The Cursor Location status-bar item is repositioned to the left side of the status bar and given a minimum width and right-aligned text to prevent layout shifts as the displayed position changes.
+  </Card>
+
+  <Card title="Jump-to-Link" icon="link">
+    The Jump-to-Link popover receives the theme's interface font and compact padding to match the rest of the theme's UI styling.
+  </Card>
+
+  <Card title="Link Favicon" icon="globe">
+    External-link favicons receive no border and no border-radius to match inline text. GitHub favicons are slightly inverted in light mode for better contrast. Favicons are hidden inside Style Settings info-text descriptions to avoid visual noise.
+  </Card>
+
+  <Card title="Custom Frames" icon="frame">
+    When the compact header bar is active, Custom Frames views receive additional top padding so the embedded frame does not overlap the repositioned controls.
+  </Card>
+
+  <Card title="Recent Files" icon="clock">
+    The Recent Files sidebar panel inherits the file-explorer's alternating row colors. The currently active file is hidden from the list (since navigating to the already-open file is a no-op), and the delete button receives a small right margin.
+  </Card>
+
+  <Card title="Hider" icon="eye-off">
+    The Hider plugin's ribbon-hiding CSS conflicts with this theme's ribbon handling. Shimmering Focus overrides that conflict so the ribbon remains accessible when the theme manages it.
   </Card>
 </CardGroup>
 

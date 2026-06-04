@@ -1,7 +1,7 @@
 ---
-title: "Contribute to Shimmering Focus Development"
+title: "Shimmering Focus Development and Contribution Guide"
 sidebarTitle: "Development"
-description: "Set up the Shimmering Focus development environment, understand the source structure, and contribute bug fixes or plugin support using vanilla CSS and lightning-css."
+description: "Set up a local dev environment, explore the source structure, and contribute bug fixes or plugin support using vanilla CSS and lightning-css."
 ---
 
 Shimmering Focus is written in vanilla CSS and welcomes contributions from the community. Whether you want to patch a bug, add styling for a new plugin, or improve the mobile experience, the source is well-organized and the build process is fully automated via GitHub Actions — so getting started requires nothing more than a text editor and a GitHub account.
@@ -93,12 +93,13 @@ The GitHub Actions workflow (`build-and-bump.yml`) runs on every push to `main` 
 
 1. Concatenates all `source/**/*.css` files in alphabetical (numbered) order
 2. Runs `lightning-css --minify --browserslist` for syntax lowering and minification
-3. Prepends the header from `source/header.txt`
-4. Appends the Style Settings YAML block from `source/style-settings.yaml`
+3. Writes a `/* header */` comment block from `source/header.txt`, then appends the minified CSS
+4. Appends the Style Settings YAML block from `source/style-settings.yaml` inside a `/* @settings … */` block
 5. Runs `doiuse` to check for unsupported CSS features against the browser target
 6. Bumps the patch version in `manifest.json`
-7. Regenerates `Changelog.md` from the git log
-8. Commits the updated `theme.css`, `manifest.json`, and `Changelog.md` back to `main`
+7. Updates the download count badge in `README.md`
+8. Regenerates `Changelog.md` from the git log
+9. Commits the updated `theme.css`, `manifest.json`, `README.md`, and `Changelog.md` back to `main`
 
 ## Development Workflow
 

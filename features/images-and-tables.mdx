@@ -1,7 +1,7 @@
 ---
 title: "Image Captions, Zoom, and Table Styling in Shimmering Focus"
 sidebarTitle: "Images & Tables"
-description: "Shimmering Focus auto-generates image captions from alt text, supports click-and-hold zoom, and adds alternating row colors and active cell highlighting to Obsidian tables."
+description: "Shimmering Focus adds alt-text captions and click-to-zoom to images, and brings alternating row colors and active cell highlighting to Obsidian tables."
 ---
 
 Shimmering Focus enhances both images and tables to make notes more readable and visually informative. Images gain automatic captions and intuitive zoom behavior; tables gain alternating row colors and active cell highlighting. Each feature is configurable via the [Style Settings plugin](https://obsidian.md/plugins?id=obsidian-style-settings) and several are available as standalone CSS snippets for use without the full theme.
@@ -19,7 +19,7 @@ When an image has alt text set, Shimmering Focus renders that alt text as a capt
 This would display the image with *A photograph of Mount Fuji at sunrise* shown as a caption beneath it.
 
 <Note>
-  Captions are only generated when alt text is explicitly provided and is **not** just a filename (the theme detects common image extensions like `.png`, `.jpg`, `.webp`, etc. and skips those). To disable captions entirely, enable **Images: No alt-text as caption** (`no-image-alttext-caption`) in Style Settings.
+  Captions are only generated when alt text is explicitly provided and is **not** just a filename. The theme skips alt text ending in `.png`, `.jpg`, `.jpeg`, `.tiff`, `.heic`, `.icns`, or `.webp`. To disable captions entirely, enable **Images: No alt-text as caption** (`no-image-alttext-caption`) in Style Settings.
 </Note>
 
 ### Reduced Image Size
