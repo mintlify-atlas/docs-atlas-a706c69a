@@ -1,0 +1,95 @@
+---
+title: "Configure Shimmering Focus with Style Settings"
+sidebarTitle: "Style Settings"
+description: "Install and use the Style Settings plugin to unlock 100+ customization options in Shimmering Focus, from fonts to color schemes to vim mode."
+---
+
+Shimmering Focus ships with sensible, opinionated defaults — but no two workflows are the same. The [Style Settings plugin](https://obsidian.md/plugins?id=obsidian-style-settings), created by [@mgmeyers](https://github.com/mgmeyers), is what unlocks the full depth of Shimmering Focus customization. Without it the theme works perfectly well, but installing Style Settings gives you access to more than 100 individual settings covering everything from color schemes and typography to vim mode behavior and plugin-specific tweaks. It also adds three dedicated toggle commands to the Obsidian command palette.
+
+## Installing the Style Settings Plugin
+
+<Steps>
+  <Step title="Open Obsidian Settings">
+    Press `Cmd/Ctrl + ,` to open Settings, then navigate to **Community plugins** in the left sidebar.
+  </Step>
+  <Step title="Enable Community Plugins">
+    If you haven't already, click **Turn on community plugins** and confirm. Obsidian's restricted mode must be off to install community plugins.
+  </Step>
+  <Step title="Browse and Search">
+    Click **Browse** to open the plugin browser, then type `Style Settings` in the search field.
+  </Step>
+  <Step title="Install and Enable">
+    Click **Install** on the Style Settings entry, then click **Enable** once installation completes.
+  </Step>
+</Steps>
+
+## Accessing Shimmering Focus Settings
+
+Once Style Settings is installed, all Shimmering Focus options appear in a dedicated section:
+
+1. Open Obsidian Settings (`Cmd/Ctrl + ,`).
+2. Click **Style Settings** in the left sidebar.
+3. Scroll to the **Shimmering Focus** section and expand it.
+
+<Tip>
+  There is a **search field at the top of the Style Settings page**. You can type any keyword — such as "font", "vim", or "image" — to jump directly to the relevant setting without scrolling through all categories.
+</Tip>
+
+## Setting Categories
+
+Shimmering Focus organizes its settings into ten clearly labeled categories. Each category is collapsed by default; click a heading to expand it.
+
+<CardGroup cols={2}>
+  <Card title="🙈 Show/hide UI elements" icon="eye-slash">
+    Re-enable interface elements that the theme hides by default: the tab bar, sidebar buttons, close buttons, new-tab button, tab-list button, sidebar toggle buttons, and suggester keyboard hints. Also controls URL visibility in Source Mode.
+  </Card>
+  <Card title="🔲 Workspace" icon="table-columns">
+    Adjust the header bar behavior, tab width, sidebar overlay mode (right sidebar on top of the editor), status bar visibility when sidebars are closed, and notification position.
+  </Card>
+  <Card title="🔠 Font" icon="font">
+    Configure heading font family, heading font size scaling, code block font size, heading letter spacing, and heading color and background options.
+  </Card>
+  <Card title="🎨 Colors & shapes" icon="palette">
+    Choose from five color schemes (Gamma, macOS native, Coffee, Everforest, Gruvbox), adjust background color hue for light and dark mode, switch to angular corners, and control coloring of bold text, italic text, highlights, and strikethroughs.
+  </Card>
+  <Card title="📑 Editor content" icon="file-lines">
+    Set the active block indicator style (gutter line or background highlight), inactive pane opacity, readable line length in pixels, and trailing space visibility.
+  </Card>
+  <Card title="🖼️ Media" icon="image">
+    Control image sizing (default reduced to 50%, toggleable via command), enable or disable alt-text as image caption, and automatically disable readable line length on notes that contain tables.
+  </Card>
+  <Card title="🏃 Vim mode" icon="keyboard">
+    Configure cursor blink rate, enable relative line numbers, enable cursorline highlighting in normal mode, and disable mouse hover tooltips and the "Edit this block" button that interrupts keyboard-driven navigation.
+  </Card>
+  <Card title="✍️ Longform & writing" icon="pen-nib">
+    Settings for notes in Longform projects or using the `writing` CSS class: main font family, font size, line height, letter spacing, paragraph indentation, text alignment, and word count display behavior.
+  </Card>
+  <Card title="⚙️ Plugin-specific settings" icon="puzzle-piece">
+    Fine-grained controls for File Explorer (hide attachment folders, show navigation buttons), Bookmarks (show sidebar buttons and icons), Backlinks and Outgoing Links (restore full display), Outline (show sidebar buttons), Bases, and Various Complements.
+  </Card>
+  <Card title="ℹ️ Info" icon="circle-info">
+    Links to the theme changelog, README, and credits. Not a configurable section, but a handy reference point when you need to look something up.
+  </Card>
+</CardGroup>
+
+## Commands Added by Style Settings
+
+When Style Settings is installed, Shimmering Focus registers three commands in the Obsidian command palette (`Cmd/Ctrl + P`). These let you toggle key behaviors on the fly without opening Settings:
+
+| Command | What it does |
+|---|---|
+| **Toggle folding of URLs in Source Mode** | Hides or reveals the URL portion of Markdown links `[text](url)` on non-active lines in Source Mode. |
+| **Toggle between reduced and original image size** | Switches images between the reduced size configured in Style Settings (default 50%) and full 100% size. |
+| **Toggle readable line length** | Enables or disables the readable line length constraint for the current session. Requires Obsidian's native `Readable line length` setting to be on. |
+
+<Info>
+  All three commands can be assigned custom hotkeys in Obsidian Settings → **Hotkeys**. Search for "Shimmering Focus" to find them quickly.
+</Info>
+
+## Creating a Custom Color Scheme
+
+If none of the built-in color schemes match your preference, you can define your own using a short CSS snippet — no prior CSS experience required. The theme exposes CSS variables for background hue, accent colors, heading colors, and link colors. See the [Shimmering Focus README](https://github.com/chrisgrieser/shimmering-focus#create-your-own-color-scheme) for the full snippet template and instructions on adding it as an Obsidian CSS snippet.
+
+<Card title="Back to Installation" icon="download" href="/installation">
+  Not yet installed? Head back to the installation guide to get Shimmering Focus set up first.
+</Card>

@@ -1,0 +1,141 @@
+---
+title: "Plugin Support and Compatibility in Shimmering Focus"
+sidebarTitle: "Plugin Support"
+description: "Shimmering Focus includes dedicated styling for 20+ Obsidian plugins. Discover which core and community plugins have built-in theme integration."
+---
+
+Shimmering Focus ships with hand-crafted CSS for more than twenty Obsidian plugins — both core plugins bundled with Obsidian and community plugins from the plugin store. The built-in styling keeps each plugin consistent with the theme's minimalist aesthetic: alternating row colors, reduced chrome, condensed spacing, and sensible defaults that can be further adjusted through the [Style Settings plugin](https://obsidian.md/plugins?id=obsidian-style-settings).
+
+You do not need to install any of these plugins to use the theme. The CSS rules are simply inactive when the corresponding plugin is absent.
+
+## Core plugins
+
+These plugins come bundled with Obsidian. Shimmering Focus includes custom styling for each of them.
+
+<CardGroup cols={2}>
+  <Card title="File Explorer" icon="folder-tree">
+    The file explorer receives alternating row colors for easier scanning. Root-level folder names are displayed in **bold** to create a clear hierarchy. Navigation buttons (new file, new folder, sort) are hidden by default and can be restored with the **File explorer: Show buttons** Style Settings toggle. Folders named exactly `attachments` (case-insensitive) can be hidden via the **File explorer: Hide attachments folders** toggle.
+  </Card>
+
+  <Card title="Bookmarks" icon="bookmark">
+    Bookmark entries receive alternating row colors. The sidebar header buttons (new bookmark, new folder, collapse all) are hidden by default; enable **Bookmarks: Show buttons in sidebar** to restore them. Bookmark-type icons (file, heading, block) are also hidden by default and can be shown again with **Bookmarks: Show icons in sidebar**. Bookmarks use a filled bookmark icon for visual clarity.
+  </Card>
+
+  <Card title="Backlinks" icon="arrow-left">
+    The sidebar backlinks panel is trimmed to linked mentions only by default, hiding the section headings ("Links", "Unlinked mentions"). Enable **Normal outgoing links and backlinks** to restore the original full display. Inline backlinks (shown at the bottom of notes) are rendered in a compact, link-list style. Enable **Use normal inline backlinks** to restore Obsidian's original inline backlink appearance.
+  </Card>
+
+  <Card title="Outgoing Links" icon="arrow-right">
+    The outgoing links panel follows the same trimmed layout as Backlinks — section headings are hidden and unresolved outgoing links are displayed in the theme's unresolved-link color. The **Normal outgoing links and backlinks** Style Settings toggle restores full display for both panels simultaneously. Alternating row colors are applied to outgoing link entries.
+  </Card>
+
+  <Card title="Outline" icon="list">
+    The Outline panel hides its action buttons (collapse, expand, search headings) by default. Enable **Outline: Show buttons in sidebar** to display a compact version of these controls. Folded headings appear **bold** to distinguish them from expanded sections. The collapse icon is repositioned to the right side of each row. Alternating row colors are applied throughout.
+  </Card>
+
+  <Card title="Bases" icon="table">
+    Bases tables receive themed header styling (`--bases-table-header-background`, `--bases-table-header-weight`). The view header bar is hidden when using the theme's compact header mode. Column header icons can be hidden with the **Bases: Hide column header icons** Style Settings toggle.
+  </Card>
+
+  <Card title="Canvas" icon="layout-dashboard">
+    Canvas view controls are repositioned to avoid overlap with the compact header bar. The card menu is moved to the right side. The `canvas-sketch-mode.css` standalone snippet (also a theme command) centers card content and reduces label sizes for sketch-only canvases.
+  </Card>
+
+  <Card title="Search" icon="search">
+    When close buttons are hidden (the default), the case-sensitivity button in the search input is repositioned to avoid overlapping the clear button, ensuring both remain accessible.
+  </Card>
+
+  <Card title="Quick Switcher & Command Palette" icon="terminal">
+    Keyboard hint instructions shown at the bottom of suggesters are hidden by default for a cleaner look. Re-enable them with **Re-enable suggester hints** in the Style Settings.
+  </Card>
+
+  <Card title="Footnotes View" icon="subscript">
+    The footnotes view (a newer core plugin for inline footnote management) receives alternating row colors, consistent with the rest of the sidebar panel styling in the theme.
+  </Card>
+</CardGroup>
+
+## Community plugins
+
+These community plugins are available through the Obsidian community plugin store. Shimmering Focus includes styling for each one; the plugins remain fully functional without the theme.
+
+<CardGroup cols={2}>
+  <Card title="Style Settings" icon="sliders">
+    The Style Settings plugin itself receives minor tweaks: the theme's own info-text sections render cleanly, and Link Favicon icons are hidden within Style Settings descriptions to avoid visual clutter. The Pandoc Reference List's own Style Settings section is hidden since those settings are superseded by the theme's built-in Pandoc styling.
+  </Card>
+
+  <Card title="Longform" icon="book-open">
+    The Longform plugin receives extensive dedicated styling (see also the `longform-plugin.css` standalone snippet). Scene-list fold arrows are repositioned for correct alignment. Notes in Longform projects automatically switch to the prose typography defined in the **✍️ Longform & writing** Style Settings section. Inline backlinks inside Longform notes adapt their font size to the longform font scale. The **Status bar: Hide longform wordcount** toggle hides Longform's own word-count indicator.
+  </Card>
+
+  <Card title="Hover Editor" icon="mouse-pointer">
+    Popovers created by the Hover Editor plugin receive consistent padding in both Reading Mode and the editor. A font-size fix prevents the popover editor from inheriting an oversized font, and the metadata container padding is normalized.
+  </Card>
+
+  <Card title="Another Quick Switcher (AQS)" icon="search">
+    AQS receives a comprehensive set of style overrides: directory paths, icons, and description blocks are compacted; frontmatter meta values are displayed one per line; unresolved (phantom) items use the theme's unresolved-link color; starred items display a `★` prefix instead of an icon; and numbered hotkey guides are styled as small badges. The floating window variant is enlarged to 80 % viewport height for better usability.
+  </Card>
+
+  <Card title="Pane Relief" icon="columns">
+    The Pane Relief focus-lock status-bar indicator can be hidden independently via the **Hide Pane Relief focus lock** Style Settings toggle without disabling the plugin itself.
+  </Card>
+
+  <Card title="Language Tool" icon="spell-check">
+    The Language Tool status-bar icon can be independently hidden via the **Hide Language Tools icon** Style Settings toggle.
+  </Card>
+
+  <Card title="Harper" icon="spell-check">
+    The Harper grammar-checker status-bar toggle icon can be independently hidden via the **Hide Harper toggle icon** Style Settings toggle.
+  </Card>
+
+  <Card title="Better Word Count" icon="hash">
+    The Better Word Count status-bar item is repositioned toward the left of the status bar, next to the Cursor Location plugin if present. The **Status bar: Show word count only when longform/writing note is open** Style Settings toggle applies to Better Word Count as well as to the Word Count core plugin.
+  </Card>
+
+  <Card title="Various Complements" icon="list-plus">
+    Suggestion items in the Various Complements autocomplete dropdown receive tighter padding. The completion-source icon is hidden by default; enable **Various complements: Show completion source icon** in Style Settings to restore it.
+  </Card>
+
+  <Card title="Pandoc Reference List" icon="book">
+    Resolved Pandoc citations (`[@key]`) are styled in the theme's secondary accent color; unresolved citations are shown in the error color with an underline. Citation formatting markers are rendered in a faint color. The reference-list sidebar uses consistent border and padding styling. Tooltips showing citation previews receive the theme's panel background and a colored border. The Pandoc Reference List status-bar icon can be hidden via **Hide Pandoc Reference List icon** in Style Settings.
+  </Card>
+
+  <Card title="Related Notes by Tag" icon="tag">
+    The Related Notes sidebar panel gets normalized padding (increased from the globally reduced sidebar padding), a hidden separator on the last tag group, and minor spacing tweaks for the list and header elements.
+  </Card>
+
+  <Card title="Influx" icon="git-merge">
+    The Influx plugin displays backlink-style content inline in notes. When **Use normal inline backlinks** is disabled (the default), Influx's output adopts the same compact, minimalistic inline-backlinks style used for Obsidian's native inline backlinks.
+  </Card>
+
+  <Card title="Dataview" icon="database">
+    Dataview tables adopt the same border and font-size variables as native Obsidian tables for a consistent look. Task lists in Dataview blocks use reduced indentation. Result-count badges are styled as small bordered chips. Table hover effects are disabled since the theme's own row highlighting is sufficient.
+  </Card>
+
+  <Card title="Kanban" icon="trello">
+    Kanban boards receive a full visual treatment: a dotted background, distinct lane and card borders, themed header backgrounds, a compact new-item button, and proper markup rendering (lists, checkboxes, images) inside cards. Unresolved links in cards use the theme's unresolved-link color.
+  </Card>
+
+  <Card title="Dynamic Highlights" icon="highlighter">
+    The current word under the cursor is marked with a dashed underline. Current search-match selections use an outline instead of a background fill. Several layout fixes are applied to the Dynamic Highlights settings panel to make the rule list more compact and the save button reliably clickable.
+  </Card>
+
+  <Card title="Strange New Worlds" icon="globe">
+    The reference-count badge injected by Strange New Worlds into the header area is repositioned and styled to match the theme's header layout, including correct offset for the compact header mode.
+  </Card>
+
+  <Card title="Obsidian Git" icon="git-branch">
+    The Git status-bar indicator receives a material icon prefix (`update`) and its internal spacing is normalized.
+  </Card>
+
+  <Card title="Highlighted Yank" icon="clipboard">
+    The yank-highlight overlay (shown briefly after a vim `y` copy operation) is colored using the theme's unresolved-link color, giving it a distinct, non-distracting highlight. A matching keyframe animation is provided for the fade-out effect.
+  </Card>
+</CardGroup>
+
+<Note>
+  Plugin styling is loaded automatically — there is no opt-in required. If you install a supported plugin after installing Shimmering Focus, the dedicated styles activate immediately.
+</Note>
+
+<Tip>
+  Several plugins have related Style Settings toggles documented in the [Settings Reference](/customization/style-settings-reference). Search for the plugin name in the Style Settings panel to find all applicable controls.
+</Tip>

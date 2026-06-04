@@ -1,72 +1,76 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Shimmering Focus",
+  "theme": "willow",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#9c74fc",
+    "light": "#040404",
+    "dark": "#6a3fc2"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
+  "favicon": "https://media.brand.dev/46f71fb2-c04f-48f0-8176-9076bf7e1b26.jpg",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "https://media.brand.dev/55fbfcd1-a2b2-4af8-a58d-6e9f1a59c441.svg",
+    "dark": "https://media.brand.dev/55fbfcd1-a2b2-4af8-a58d-6e9f1a59c441.svg"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/chrisgrieser/shimmering-focus"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/chrisgrieser/shimmering-focus"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "style-settings"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/ui-minimalism",
+              "features/headings-and-typography",
+              "features/images-and-tables",
+              "features/editor",
+              "features/vim-mode",
+              "features/writing-mode"
+            ]
+          },
+          {
+            "group": "Color Schemes",
+            "pages": [
+              "color-schemes/overview",
+              "color-schemes/custom-color-scheme"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/style-settings-reference",
+              "customization/snippets",
+              "customization/plugin-support"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/development",
+              "contributing/changelog"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,0 +1,103 @@
+{
+  "projectType": "general",
+  "projectName": "Shimmering Focus",
+  "projectDescription": "A minimalistic and opinionated Obsidian theme for keyboard-centric users, offering radical UI minimalism, deep customizability via the Style Settings plugin, and support for writers and vim users.",
+  "theme": "willow",
+  "primaryColor": "#9c74fc",
+  "lightColor": "#040404",
+  "darkColor": "#6a3fc2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "style-settings"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/ui-minimalism",
+              "features/headings-and-typography",
+              "features/images-and-tables",
+              "features/editor",
+              "features/vim-mode",
+              "features/writing-mode"
+            ]
+          },
+          {
+            "group": "Color Schemes",
+            "pages": [
+              "color-schemes/overview",
+              "color-schemes/custom-color-scheme"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/style-settings-reference",
+              "customization/snippets",
+              "customization/plugin-support"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/development",
+              "contributing/changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Radical UI minimalism — hides tab bar, sidebar buttons, and other UI elements not needed by keyboard users",
+    "Smart adaptive UI — tab bar shows only when more than one tab is open; sidebar buttons appear on hover",
+    "100+ customization options via the Style Settings plugin",
+    "Alternative community color schemes (Gamma, macOS Native, Coffee, Everforest, Gruvbox)",
+    "Custom color scheme creation via CSS snippets",
+    "Vim mode support — relative line numbers, cursor styling, cursorline, and tooltip suppression",
+    "Writer mode — Longform plugin integration and `cssclasses: writing` support",
+    "Image captions using alt text, click-and-hold zoom, and toggleable image size",
+    "Table styling — alternating row colors and active cell highlighting",
+    "Heading level indicators, alternating heading colors, and configurable letter spacing",
+    "Standalone CSS snippets for individual features",
+    "Support for 20+ community plugins including Longform, Style Settings, Hover Editor, and more",
+    "Built with vanilla CSS and compiled with lightning-css for modern CSS feature support"
+  ],
+  "publicApiSurface": [
+    "CSS variable: --bg-hue (background color tone, 0–360)",
+    "CSS variable: --bg-sat (background saturation)",
+    "CSS variable: --color-accent / --color-accent-hsl (primary accent color)",
+    "CSS variable: --interactive-accent (interactive element accent)",
+    "CSS variable: --alt-heading-color (alternate heading color)",
+    "CSS variable: --secondary-accent (secondary accent color)",
+    "CSS variable: --hover-accent (hover state accent color)",
+    "CSS variable: --link-unresolved-color (unresolved link color)",
+    "CSS class toggle: colorscheme-gamma / colorscheme-macos-native / colorscheme-coffee / colorscheme-everforest / colorscheme-grubox",
+    "CSS class toggle: normal-tab-bar (always show tab bar)",
+    "CSS class toggle: angular-shapes (use angular corners)",
+    "CSS class toggle: show-urls (show URLs in source mode)",
+    "CSS class toggle: use-relative-line-numbers (vim relative line numbers)",
+    "CSS class toggle: vim-active-visual-line (cursorline in vim mode)",
+    "CSS class toggle: no-mouse-hovers (disable tooltips)",
+    "Style Settings command: Toggle folding of URLs in Source Mode",
+    "Style Settings command: Toggle between reduced and original image size",
+    "Style Settings command: Toggle readable line length",
+    "Standalone snippet: annotation-tags.css",
+    "Standalone snippet: canvas-sketch-mode.css",
+    "Standalone snippet: collapse-external-links.css",
+    "Standalone snippet: hidden-tab-bar-when-one-tab.css",
+    "Standalone snippet: highlight-active-table-cell.css",
+    "Standalone snippet: image-caption.css",
+    "Standalone snippet: relative-line-numbers.css",
+    "Standalone snippet: trailing-whitespace.css",
+    "cssclasses: writing (writer mode for notes)"
+  ]
+}

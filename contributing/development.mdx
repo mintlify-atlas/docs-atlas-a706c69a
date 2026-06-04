@@ -1,0 +1,194 @@
+---
+title: "Contribute to Shimmering Focus Development"
+sidebarTitle: "Development"
+description: "Set up the Shimmering Focus development environment, understand the source structure, and contribute bug fixes or plugin support using vanilla CSS and lightning-css."
+---
+
+Shimmering Focus is written in vanilla CSS and welcomes contributions from the community. Whether you want to patch a bug, add styling for a new plugin, or improve the mobile experience, the source is well-organized and the build process is fully automated via GitHub Actions — so getting started requires nothing more than a text editor and a GitHub account.
+
+## Contribution Scope
+
+<CardGroup cols={2}>
+  <Card title="Welcome Contributions" icon="circle-check">
+    - Bug fixes for existing styling
+    - Support for additional community plugins
+    - Mobile display improvements
+    - Color scheme additions (submitted via GitHub Discussions)
+  </Card>
+  <Card title="Discuss First" icon="comments">
+    Entirely new features should be proposed before implementation. Open a **Draft PR** or a **GitHub Issue** to align on scope before writing code.
+  </Card>
+</CardGroup>
+
+<Tip>
+  To suggest a new color scheme for inclusion in Shimmering Focus, use the dedicated [GitHub Discussions category](https://github.com/chrisgrieser/shimmering-focus/discussions/categories/suggest-your-color-scheme-for-inclusion-in-shimmering-focus). Classic, well-known color schemes are especially welcome.
+</Tip>
+
+## Source Structure
+
+All CSS source files live in the `source/` directory of the repository. **Do not edit `theme.css` at the repo root directly** — it is compiled output and will be overwritten by the GitHub Action on every push.
+
+```
+source/
+├── 0-fonts/                   # Embedded font files (iA Writer Quattro, Recursive, Material Icons)
+├── 1-colorschemes/            # Color scheme CSS files
+│   ├── 00_Default.css
+│   ├── Coffee.css
+│   ├── Everforest.css
+│   ├── Gruvbox.css
+│   └── macOS-native.css
+├── 2-variables/               # CSS custom property definitions
+│   ├── shapes.css
+│   └── variables.css
+├── 3-markup/                  # Callouts, headings, images/tables, markdown elements
+│   ├── callouts.css
+│   ├── headings_inline-title.css
+│   ├── images_tables_embeds.css
+│   └── markdown.css
+├── 4-user-interface/          # Header bar, tab bar, sidebars, status bar, and more
+│   ├── header-bar.css
+│   ├── notice_dropdown_input_sliders_context-menu.css
+│   ├── quick-switcher_command-palette.css
+│   ├── search-container.css
+│   ├── settings_plugin-theme-browser.css
+│   ├── sidebars.css
+│   ├── statusbar.css
+│   └── tab-bar.css
+├── 5-editor/                  # Editor, frontmatter, gutter, search matches, vim mode
+│   ├── active_note_or_block.css
+│   ├── editor.css
+│   ├── frontmatter_metadata.css
+│   ├── gutter_folds.css
+│   ├── search-matches.css
+│   └── vim-mode.css
+├── 6-plugins/                 # Core and community plugin styling
+│   ├── community_plugins.css
+│   ├── core_plugins.css
+│   ├── longform-plugin.css
+│   └── style_settings_plugin.css
+├── header.txt                 # Header text prepended to the compiled theme.css
+└── style-settings.yaml        # Style Settings plugin configuration
+```
+
+<Warning>
+  Do **not** save `.css` files directly at the `source/` level — place them inside the numbered subdirectories. The build concatenates files using `./source/**/*.css` globbing, which only matches exactly two levels deep (for cross-shell compatibility between `zsh` locally and `bash` in GitHub Actions).
+</Warning>
+
+### Style Settings YAML
+
+When adding new user-facing customization options, edit `source/style-settings.yaml`. This file is appended to the compiled `theme.css` inside a `/* @settings … */` block so that the [Style Settings plugin](https://obsidian.md/plugins?id=obsidian-style-settings) can parse it.
+
+## Build Process
+
+The theme uses [`lightning-css`](https://lightningcss.dev/) for syntax lowering, which means you can write modern CSS in the source files and the compiled output remains compatible with older Obsidian installer versions.
+
+**Modern CSS features you can use freely in source files:**
+
+- [CSS Nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting) — `lightning-css` lowers it for compatibility
+- [`:has()` selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors) — supported from Obsidian installer version 1.1.9+
+
+**Browser target for compilation:** `chrome 108` (corresponding to Obsidian installer 1.1.9).
+
+The GitHub Actions workflow (`build-and-bump.yml`) runs on every push to `main` that touches the `source/` directory and performs the following steps automatically:
+
+1. Concatenates all `source/**/*.css` files in alphabetical (numbered) order
+2. Runs `lightning-css --minify --browserslist` for syntax lowering and minification
+3. Prepends the header from `source/header.txt`
+4. Appends the Style Settings YAML block from `source/style-settings.yaml`
+5. Runs `doiuse` to check for unsupported CSS features against the browser target
+6. Bumps the patch version in `manifest.json`
+7. Regenerates `Changelog.md` from the git log
+8. Commits the updated `theme.css`, `manifest.json`, and `Changelog.md` back to `main`
+
+## Development Workflow
+
+<Steps>
+  <Step title="Fork and clone the repository">
+    Fork [chrisgrieser/shimmering-focus](https://github.com/chrisgrieser/shimmering-focus) on GitHub and clone your fork locally.
+
+    ```bash
+    git clone https://github.com/<your-username>/shimmering-focus.git
+    cd shimmering-focus
+    ```
+  </Step>
+
+  <Step title="Install dependencies (optional, for local checks)">
+    The two dev dependencies are `lightningcss-cli` (the compiler) and `doiuse` (CSS compatibility checker). They are only needed if you want to run a local build or lint check.
+
+    ```bash
+    npm install
+    ```
+  </Step>
+
+  <Step title="Edit CSS source files">
+    Make your changes inside the appropriate subdirectory of `source/`. For example, to fix a plugin styling issue, edit `source/6-plugins/community_plugins.css`. To add a Style Settings option, also update `source/style-settings.yaml`.
+  </Step>
+
+  <Step title="Local build and hot-reload (optional)">
+    If you have a local Obsidian vault configured, you can use the `just` task runner to build and hot-reload without pushing to GitHub. The `personal-build-and-reload` task concatenates all source CSS and copies the result into every vault listed in `~/.config/perma-repos.csv`.
+
+    ```bash
+    just personal-build-and-reload
+    ```
+
+    There is also a formatter task for non-CSS files (uses `biome`):
+
+    ```bash
+    just biome-check-and-format
+    ```
+
+    <Note>
+      The local build task uses `zsh`-style globbing and is intended for macOS development. The canonical build runs on GitHub Actions (which uses `bash`). Both produce identical output because CSS files are stored exactly two levels deep inside `source/`.
+    </Note>
+  </Step>
+
+  <Step title="Commit with a semantic commit message">
+    Commit messages must follow the Conventional Commits format. PR titles are validated automatically by the `semantic-pr-title` workflow. Allowed types are:
+
+    | Type | Use for |
+    |------|---------|
+    | `fix` | Bug fixes |
+    | `feat` | New styling features |
+    | `improv` | Improvements to existing styling |
+    | `refactor` | Code reorganization without behavioral change |
+    | `chore` | Maintenance tasks |
+    | `docs` | Documentation updates |
+    | `break` | Breaking changes (removed settings, etc.) |
+    | `revert` | Reverting a previous commit |
+
+    ```bash
+    git commit -m "fix: sidebar tab buttons not showing on hover (#123)"
+    ```
+  </Step>
+
+  <Step title="Push and open a Pull Request">
+    Push your branch to your fork and open a Pull Request against `main`. If you are proposing a new feature rather than a bug fix, open it as a **Draft PR** first so the scope can be discussed before review.
+
+    Once the PR is merged, the GitHub Action compiles the source automatically and commits the updated `theme.css` — no manual build step is required.
+  </Step>
+</Steps>
+
+## Tooling Reference
+
+<CardGroup cols={2}>
+  <Card title="lightning-css" icon="bolt">
+    CSS compiler and minifier. Handles syntax lowering of modern CSS (nesting, `:has()`) to the `chrome 108` browser target. Configured via `BROWSERSLIST` environment variable in the workflow.
+  </Card>
+  <Card title="doiuse" icon="magnifying-glass">
+    CSS compatibility checker. Validates `theme.css` against the browser target after compilation. Ignored rules are listed in `.doiuse-ignore.json` (`css-text-indent`, `text-decoration`).
+  </Card>
+  <Card title="biome" icon="broom">
+    Code formatter for non-CSS files (YAML, JSON, Markdown). Configured in `biome.jsonc`. Excludes `theme.css` from formatting. Run locally with `just biome-check-and-format`.
+  </Card>
+  <Card title="GitHub Actions" icon="gear">
+    Four workflows: `build-and-bump` (main build), `rumdl-lint` (Markdown linting), `semantic-pr-title` (PR title validation), and `stale-bot` (auto-closes issues inactive for ~6 months).
+  </Card>
+</CardGroup>
+
+## Filing Issues and Feature Requests
+
+For questions, bug reports, or feature requests, please [open an issue on GitHub](https://github.com/chrisgrieser/shimmering-focus/issues/new/choose) using one of the provided issue templates. Issue templates are located in `.github/ISSUE_TEMPLATE/`.
+
+<Info>
+  Due to the volume of messages received, inquiries made outside of GitHub (e.g. via email or social media) cannot be responded to. GitHub Issues is the only supported channel.
+</Info>
